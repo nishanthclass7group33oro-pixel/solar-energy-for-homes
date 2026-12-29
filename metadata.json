@@ -1,0 +1,6 @@
+{
+  "name": "Solar for Homes",
+  "description": "A clean energy brief and interactive rooftop solar savings estimator created jointly by CMR School, Kundapally and Oro (Oroindia.com).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

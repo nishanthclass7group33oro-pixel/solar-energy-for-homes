@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar for Homes — Clean Energy Brief</title>
+  <meta name="description" content="A clean energy brief and interactive rooftop solar savings estimator created jointly by CMR School, Kundapally and Oro (Oroindia.com).">
+  <meta property="og:title" content="Solar for Homes — Clean Energy Brief">
+  <meta property="og:description" content="A clean energy brief and interactive rooftop solar savings estimator created jointly by CMR School, Kundapally and Oro (Oroindia.com).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Solar for Homes</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Overview</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="estimator.html" class="nav-link">Estimator</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-action">
+        <a href="estimator.html" class="btn-primary">Estimate Savings</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Overview</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="estimator.html" class="nav-link">Estimator</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="estimator.html" class="btn-primary">Estimate Savings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-stack">
+            <div class="meta-line">
+              <span>Clean energy brief</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>Residential rooftop solar</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>17.5° N, Telangana</span>
+            </div>
+
+            <h1>Turn an idle sunlit roof into twenty-five years of lower power bills.</h1>
+
+            <p class="lead">
+              A practical guide to rooftop solar for Indian households—how daylight reaches your wall sockets, what net metering actually saves each month, and how to size a system honestly for your own terrace.
+            </p>
+
+            <div class="hero-actions">
+              <a href="estimator.html" class="btn-primary">Calculate Your Roof Savings</a>
+              <a href="how-it-works.html" class="text-link">See how a home system works</a>
+            </div>
+          </div>
+
+          <div class="hero-credit-wrap" aria-label="Project credits">
+            <span class="hero-credit-label">Joint clean energy project</span>
+            <div class="co-credit">
+              <span class="co-credit-item">CMR School, Kundapally</span>
+              <span class="co-credit-divider" aria-hidden="true"></span>
+              <span class="co-credit-item"><a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="media-frame ratio-16-9 hero-media">
+            <img
+              src="images/hero-solar-home.jpg"
+              alt="Modern family house with a bright flat concrete roof fitted with neatly aligned dark monocrystalline solar panels under morning sunlight"
+              width="1280"
+              height="720"
+              loading="eager"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+          <div class="media-caption">
+            <span>South-facing 5 kW rooftop array pitched at 16° for year-round yield.</span>
+            <span class="tabular">~21 kWh / clear day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-width 4-column KPI strip -->
+    <section aria-label="Key rooftop solar figures">
+      <div class="container">
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <span class="kpi-value">~300 days</span>
+            <span class="kpi-label">Clear sunshine each year</span>
+            <span class="kpi-sub">5.2 avg. peak sun hours/day in Telangana</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-value">70–88%</span>
+            <span class="kpi-label">Typical grid bill reduction</span>
+            <span class="kpi-sub">On-grid systems with net metering</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-value">3.5–4.8 yrs</span>
+            <span class="kpi-label">Estimated payback window</span>
+            <span class="kpi-sub">After central rooftop subsidy, 3–5 kW</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-value">25 years</span>
+            <span class="kpi-label">Panel performance warranty</span>
+            <span class="kpi-sub">Retains ≥80% rated output at year 25</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Silicon Band: Interactive Savings-Bar Animations -->
+    <section class="section band-dark" id="savings-preview" aria-labelledby="savings-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <div class="section-head">
+            <span class="kicker">Animated savings comparison</span>
+            <h2 id="savings-heading">What rooftop solar trims from a household bill</h2>
+            <p>
+              Select a home size to compare a typical monthly electricity bill before and after installing an on-grid rooftop system, alongside ten years of cumulative savings.
+            </p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Select household size preset">
+            <button type="button" class="seg-btn" data-home-preset="small" aria-pressed="false">2 BHK · 3 kW</button>
+            <button type="button" class="seg-btn is-active" data-home-preset="medium" aria-pressed="true">3 BHK · 5 kW</button>
+            <button type="button" class="seg-btn" data-home-preset="large" aria-pressed="false">Joint Family · 8 kW</button>
+          </div>
+        </div>
+
+        <div class="savings-stage" data-animate-bars="home">
+          <!-- Left: Horizontal animated bars -->
+          <div>
+            <div class="savings-headline-box">
+              <span class="meta-line">
+                <span id="preset-title">3 BHK Independent Home</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span id="preset-roof">~450 sq. ft. roof area</span>
+              </span>
+              <div class="savings-big-num" id="preset-monthly-saved">₹4,650 / mo saved</div>
+              <p id="preset-summary">Offsets roughly 82% of a ₹5,650 monthly electricity bill at ₹8.00 per unit.</p>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">Monthly bill without solar (grid only)</span>
+                  <span class="bar-row-val tabular" id="preset-before-val">₹5,650</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill is-grid" id="preset-bar-before"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">Monthly bill with solar (after net metering)</span>
+                  <span class="bar-row-val tabular" id="preset-after-val">₹1,000</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill is-solar" id="preset-bar-after"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">Monthly amount kept by the family</span>
+                  <span class="bar-row-val tabular" id="preset-saved-val">₹4,650 (82%)</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill is-saved" id="preset-bar-saved"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="savings-sub-metrics">
+              <div>
+                <div class="sub-metric-val tabular" id="preset-annual-saved">₹55,800</div>
+                <div class="sub-metric-label">First-year savings</div>
+              </div>
+              <div>
+                <div class="sub-metric-val tabular" id="preset-payback">4.0 yrs</div>
+                <div class="sub-metric-label">Est. payback (with subsidy)</div>
+              </div>
+              <div>
+                <div class="sub-metric-val tabular" id="preset-co2">6.0 t / yr</div>
+                <div class="sub-metric-label">CO₂ avoided annually</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 10-year cumulative vertical savings bar chart -->
+          <div class="vchart-wrap">
+            <div class="vchart-head">
+              <div>
+                <h3>10-year cumulative bill savings</h3>
+                <p id="preset-vchart-sub">Net system cost after ₹78,000 subsidy: ₹2,22,000</p>
+              </div>
+              <button type="button" class="btn-ghost" id="replay-home-bars">Replay Bars</button>
+            </div>
+
+            <div class="vchart-grid" id="home-vchart" aria-label="Ten year cumulative savings bar chart">
+              <!-- Populated and animated cleanly by script.js -->
+            </div>
+            <div class="vbar-labels" id="home-vchart-labels" aria-hidden="true"></div>
+
+            <div class="bar-legend">
+              <span class="legend-item">
+                <span class="legend-swatch bar-fill-ref-grid"></span>
+                <span>Recovering initial cost</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch bar-fill-ref-sun"></span>
+                <span>Payback milestone year</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch bar-fill-ref-sage"></span>
+                <span>Net surplus after payback</span>
+              </span>
+            </div>
+
+            <div class="savings-footnote">
+              <span>Assumes 4.2 kWh/kW/day avg. yield and 0.55%/yr panel aging.</span>
+              <a href="estimator.html" class="text-link">Customize with your bill</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Editorial Section: Why Flat Roofs Fit Solar -->
+    <section class="section">
+      <div class="container editorial-split">
+        <div>
+          <div class="section-head">
+            <span class="kicker">Why it works locally</span>
+            <h2>Built for flat concrete terraces and bright summers</h2>
+            <p>
+              Unlike steep tiled roofs in cloudy regions, most residential homes around Kundapally have open RCC terraces with unobstructed southern sky—simplifying mounting, cleaning, and airflow.
+            </p>
+          </div>
+
+          <div class="media-frame ratio-4-3">
+            <img
+              src="images/rooftop-panels-detail.jpg"
+              alt="Close-up view of dark monocrystalline silicon solar panels mounted on aluminum rails above a sunlit pale concrete terrace"
+              width="1200"
+              height="900"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+          <div class="media-caption">
+            <span>Raised mounting keeps air moving beneath each panel during peak April heat.</span>
+            <span>0.55% / yr aging</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="draft-rule-top">
+            <h3>Four practical facts before installing</h3>
+          </div>
+
+          <div class="editorial-list">
+            <div class="editorial-item">
+              <span class="editorial-num">01.</span>
+              <div class="editorial-item-body">
+                <h3>Shade matters more than roof size</h3>
+                <p>Even a narrow shadow from a water tank or parapet across one panel string can drop daytime output sharply. Placing arrays 4–6 feet clear of overhead tanks keeps production steady from 08:30 to 16:30.</p>
+              </div>
+            </div>
+
+            <div class="editorial-item">
+              <span class="editorial-num">02.</span>
+              <div class="editorial-item-body">
+                <h3>Net metering replaces costly batteries</h3>
+                <p>For homes with reliable grid supply, an on-grid system exports surplus afternoon units to the utility and credits them against evening usage—cutting upfront cost by roughly 35–40% compared with battery banks.</p>
+              </div>
+            </div>
+
+            <div class="editorial-item">
+              <span class="editorial-num">03.</span>
+              <div class="editorial-item-body">
+                <h3>Panels also shade the slab underneath</h3>
+                <p>An elevated array intercepts direct midday radiation before it reaches the concrete ceiling, noticeably easing upper-floor heat and reducing afternoon fan and air-conditioner runtime.</p>
+              </div>
+            </div>
+
+            <div class="editorial-item">
+              <span class="editorial-num">04.</span>
+              <div class="editorial-item-body">
+                <h3>Maintenance is mostly plain water</h3>
+                <p>With no moving parts on the roof, routine care consists of rinsing dust off the glass every two to three weeks during dry months, preferably early in the morning while panels are cool.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="how-it-works.html" class="text-link">Walk through the full daylight energy flow</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Closing Callout -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="closing-band">
+          <div class="hero-stack">
+            <span class="kicker">Ready to check your own numbers?</span>
+            <h2>Enter your monthly bill and shade-free roof area.</h2>
+            <p>
+              The estimator works completely offline in your browser—no account, no phone number, and every formula listed openly on our About page.
+            </p>
+          </div>
+          <a href="estimator.html" class="btn-primary">Open Solar Estimator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="footer-brand">Solar for Homes</a>
+          <p class="footer-desc">
+            An educational clean energy brief explaining residential rooftop solar, net metering, and realistic household savings.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="estimator.html">Estimator</a>
+          <a href="about.html">About &amp; Formulas</a>
+        </nav>
+      </div>
+
+      <div class="co-credit-bar" aria-label="Equal project credits">
+        <div class="co-credit">
+          <span class="co-credit-item">CMR School, Kundapally</span>
+          <span class="co-credit-divider" aria-hidden="true"></span>
+          <span class="co-credit-item"><a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a></span>
+        </div>
+        <span>Created equally as a joint clean energy initiative</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Solar Energy for Homes · Clean Energy Brief</span>
+        <span>All figures are educational estimates based on Telangana irradiance benchmarks.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

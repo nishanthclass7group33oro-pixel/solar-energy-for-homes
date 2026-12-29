@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Estimator — Solar for Homes</title>
+  <meta name="description" content="Calculate recommended rooftop solar system size, government subsidy, payback period, and animated bill savings for your home.">
+  <meta property="og:title" content="Savings Estimator — Solar for Homes">
+  <meta property="og:description" content="Calculate recommended rooftop solar system size, government subsidy, payback period, and animated bill savings for your home.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="estimator">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Solar for Homes</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="estimator.html" class="nav-link" aria-current="page">Estimator</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-action">
+        <a href="estimator.html" class="btn-primary">Estimate Savings</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="estimator.html" class="nav-link" aria-current="page">Estimator</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="estimator.html" class="btn-primary">Estimate Savings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container page-intro-grid">
+        <div class="hero-stack">
+          <div class="meta-line">
+            <span>Interactive calculator</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>On-grid residential</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>INR (₹)</span>
+          </div>
+          <h1>Home rooftop solar &amp; savings estimator.</h1>
+          <p class="lead">
+            Adjust your monthly electricity bill, shade-free terrace space, and sun exposure. All savings bars and payback projections recalculate live using transparent assumptions.
+          </p>
+        </div>
+
+        <div class="page-intro-aside">
+          <span class="hero-credit-label">Joint project by</span>
+          <div class="co-credit">
+            <span class="co-credit-item">CMR School, Kundapally</span>
+            <span class="co-credit-divider" aria-hidden="true"></span>
+            <span class="co-credit-item"><a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container estimator-grid">
+        <!-- Left: Controls Ledger -->
+        <form class="est-controls" id="estimator-form" aria-label="Solar estimator inputs">
+          <div class="field">
+            <div class="field-head">
+              <label for="input-bill">Average monthly bill</label>
+              <span class="num-input-wrap">
+                <span class="num-prefix">₹</span>
+                <input type="number" id="input-bill" class="num-input" min="1000" max="18000" step="100" value="4800">
+              </span>
+            </div>
+            <input type="range" id="range-bill" min="1000" max="18000" step="100" value="4800" aria-label="Average monthly bill slider">
+            <div class="range-bounds">
+              <span>₹1,000</span>
+              <span>₹9,000</span>
+              <span>₹18,000</span>
+            </div>
+            <span class="field-hint">Use an average across summer, monsoon, and winter bills.</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="input-roof">Shade-free roof area</label>
+              <span class="num-input-wrap">
+                <input type="number" id="input-roof" class="num-input" min="120" max="1400" step="20" value="460">
+                <span class="num-suffix">sq. ft.</span>
+              </span>
+            </div>
+            <input type="range" id="range-roof" min="120" max="1400" step="20" value="460" aria-label="Shade-free roof area slider">
+            <div class="range-bounds">
+              <span>120 sq. ft.</span>
+              <span>750 sq. ft.</span>
+              <span>1,400 sq. ft.</span>
+            </div>
+            <span class="field-hint">Roughly 90 sq. ft. is needed per 1 kW of panels.</span>
+          </div>
+
+          <div class="field">
+            <label id="tariff-label">Average electricity tariff</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="tariff-label">
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tariff="6.5">₹6.5 / unit</button>
+              <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-tariff="8">₹8.0 / unit</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tariff="9.5">₹9.5 / unit</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="sun-label">Roof sunlight exposure</label>
+            <div class="segmented" role="radiogroup" aria-labelledby="sun-label">
+              <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-sun="1">Full Sun</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sun="0.86">Partial Shade</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-sun="0.72">Heavy Shade</button>
+            </div>
+            <span class="field-hint" id="sun-hint">Open south-facing terrace · ~4.2 kWh / kW / day</span>
+          </div>
+
+          <div class="field">
+            <div class="toggle-row">
+              <div>
+                <label for="toggle-subsidy">Include PM Surya Ghar subsidy</label>
+                <p class="field-hint">₹30,000/kW up to 2 kW, ₹18,000 for 3rd kW (max ₹78,000).</p>
+              </div>
+              <input type="checkbox" id="toggle-subsidy" class="toggle-input" checked>
+            </div>
+          </div>
+
+          <div class="est-actions">
+            <button type="button" class="btn-secondary" id="btn-save-snapshot">Save Scenario</button>
+            <button type="button" class="btn-secondary" id="btn-reset-est">Reset</button>
+            <button type="button" class="btn-secondary" id="btn-print-est">Print Brief</button>
+          </div>
+        </form>
+
+        <!-- Right: Live Results & Animated Savings Bars -->
+        <div class="est-results" aria-live="polite">
+          <div class="notice-box" id="roof-cap-notice" role="status">
+            <strong>Roof space limit reached:</strong> Your bill could justify a larger plant, so the estimate is capped to fit safely on your available shade-free terrace area.
+          </div>
+
+          <div class="est-summary-strip">
+            <div class="est-summary-cell">
+              <span class="est-summary-label">Recommended system</span>
+              <span class="est-summary-val tabular" id="out-kw">5 kW</span>
+              <span class="est-summary-sub tabular" id="out-panels">10 panels (540 Wp) · 450 sq. ft.</span>
+            </div>
+            <div class="est-summary-cell">
+              <span class="est-summary-label">Estimated monthly savings</span>
+              <span class="est-summary-val is-accent tabular" id="out-monthly-saved">₹4,360</span>
+              <span class="est-summary-sub tabular" id="out-offset-pct">91% bill offset · ~630 kWh/mo</span>
+            </div>
+            <div class="est-summary-cell">
+              <span class="est-summary-label">Estimated payback</span>
+              <span class="est-summary-val tabular" id="out-payback">4.2 yrs</span>
+              <span class="est-summary-sub tabular" id="out-25yr">25-yr net gain: ₹9.8L</span>
+            </div>
+          </div>
+
+          <!-- Animated Before vs After Monthly Bill Bars -->
+          <div class="est-panel">
+            <div class="est-panel-head">
+              <div>
+                <h2>Monthly bill comparison</h2>
+                <p>Comparing your current electricity spend against the remaining bill after net metering.</p>
+              </div>
+              <span class="saved-callout tabular" id="out-annual-badge">₹52,320 saved / year</span>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">Current monthly bill (grid only)</span>
+                  <span class="bar-row-val tabular" id="est-before-val">₹4,800</span>
+                </div>
+                <div class="bar-track bar-track-light">
+                  <div class="bar-fill is-grid" id="est-bar-before"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">New monthly bill (remaining + fixed meter charge)</span>
+                  <span class="bar-row-val tabular" id="est-after-val">₹440</span>
+                </div>
+                <div class="bar-track bar-track-light">
+                  <div class="bar-fill is-solar" id="est-bar-after"></div>
+                  <div class="bar-saved-hatch" id="est-bar-hatch" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span class="bar-row-label">Net monthly savings retained</span>
+                  <span class="bar-row-val tabular" id="est-saved-val">₹4,360</span>
+                </div>
+                <div class="bar-track bar-track-light">
+                  <div class="bar-fill is-saved" id="est-bar-saved"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bar-legend">
+              <span class="legend-item">
+                <span class="legend-swatch swatch-grid-light"></span>
+                <span>Before solar</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch swatch-sun"></span>
+                <span>Remaining grid bill</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch swatch-sage-light"></span>
+                <span>Monthly savings</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 10-Year Cumulative Cashflow Bars -->
+          <div class="vchart-wrap vchart-wrap-light">
+            <div class="vchart-head">
+              <div>
+                <h2>10-year cumulative savings</h2>
+                <p id="est-vchart-sub">Bars highlight the year total savings overtake your net upfront cost.</p>
+              </div>
+              <span class="saved-callout tabular" id="est-10yr-total">Year 10: ₹5.1L</span>
+            </div>
+
+            <div class="vchart-grid" id="est-vchart" aria-label="Estimated ten year cumulative savings chart"></div>
+            <div class="vbar-labels" id="est-vchart-labels" aria-hidden="true"></div>
+          </div>
+
+          <!-- Two-column detail: Cost Breakdown Ledger + Seasonal Generation Bars -->
+          <div class="est-two-col">
+            <div class="est-panel">
+              <h3>Cost &amp; subsidy breakdown</h3>
+              <div class="ledger-list">
+                <div class="ledger-row">
+                  <span>Estimated system cost</span>
+                  <span class="tabular" id="led-gross">₹3,00,000</span>
+                </div>
+                <div class="ledger-row">
+                  <span>PM Surya Ghar subsidy</span>
+                  <span class="tabular is-credit" id="led-subsidy">− ₹78,000</span>
+                </div>
+                <div class="ledger-row is-total">
+                  <span>Net out-of-pocket cost</span>
+                  <span class="tabular" id="led-net">₹2,22,000</span>
+                </div>
+                <div class="ledger-row">
+                  <span>Estimated 1st-year savings</span>
+                  <span class="tabular" id="led-yr1">₹52,320</span>
+                </div>
+                <div class="ledger-row">
+                  <span>25-year net profit (after cost)</span>
+                  <span class="tabular is-credit" id="led-profit">₹9,80,000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="est-panel">
+              <h3>Seasonal daily output</h3>
+              <p class="field-hint">Expected average kilowatt-hours generated per day across Telangana seasons.</p>
+              <div class="season-bars">
+                <div class="bar-row">
+                  <div class="bar-row-head">
+                    <span class="bar-row-label">Summer (Mar–May)</span>
+                    <span class="bar-row-val tabular" id="sea-summer-val">24.2 kWh/day</span>
+                  </div>
+                  <div class="bar-track bar-track-light bar-track-slim">
+                    <div class="bar-fill is-solar" id="sea-bar-summer"></div>
+                  </div>
+                </div>
+
+                <div class="bar-row">
+                  <div class="bar-row-head">
+                    <span class="bar-row-label">Winter (Nov–Feb)</span>
+                    <span class="bar-row-val tabular" id="sea-winter-val">21.0 kWh/day</span>
+                  </div>
+                  <div class="bar-track bar-track-light bar-track-slim">
+                    <div class="bar-fill is-saved" id="sea-bar-winter"></div>
+                  </div>
+                </div>
+
+                <div class="bar-row">
+                  <div class="bar-row-head">
+                    <span class="bar-row-label">Monsoon (Jun–Oct)</span>
+                    <span class="bar-row-val tabular" id="sea-monsoon-val">16.8 kWh/day</span>
+                  </div>
+                  <div class="bar-track bar-track-light bar-track-slim">
+                    <div class="bar-fill is-grid" id="sea-bar-monsoon"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ledger-list">
+                <div class="ledger-row">
+                  <span>Annual CO₂ avoided</span>
+                  <span class="tabular" id="out-co2">6.2 tonnes / yr</span>
+                </div>
+                <div class="ledger-row">
+                  <span>Equivalent mature trees</span>
+                  <span class="tabular" id="out-trees">~282 trees</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional saved scenario comparison -->
+          <div class="compare-box" id="compare-box" aria-live="polite">
+            <div class="est-panel-head">
+              <h3>Saved scenario comparison</h3>
+              <button type="button" class="btn-secondary" id="btn-clear-snapshot">Clear Saved</button>
+            </div>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Saved Scenario</th>
+                    <th>Current Estimate</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="field-hint">
+            Note: Fixed monthly meter/service charges remain payable to the utility. Exact subsidy and installation prices vary by empaneled vendor and roof elevation. <a href="about.html#assumptions" class="text-link">Review every formula used here</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="footer-brand">Solar for Homes</a>
+          <p class="footer-desc">
+            An educational clean energy brief explaining residential rooftop solar, net metering, and realistic household savings.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Overview</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="estimator.html">Estimator</a>
+          <a href="about.html">About &amp; Formulas</a>
+        </nav>
+      </div>
+
+      <div class="co-credit-bar" aria-label="Equal project credits">
+        <div class="co-credit">
+          <span class="co-credit-item">CMR School, Kundapally</span>
+          <span class="co-credit-divider" aria-hidden="true"></span>
+          <span class="co-credit-item"><a href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a></span>
+        </div>
+        <span>Created equally as a joint clean energy initiative</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Solar Energy for Homes · Clean Energy Brief</span>
+        <span>All figures are educational estimates based on Telangana irradiance benchmarks.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
